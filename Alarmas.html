@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alarmas - Electroweb</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <div class="logo-icon"><i class="ti ti-shield-lock"></i></div>
+            <span class="logo-text">Electro<span>Web</span></span>
+        </div>
+        <div class="nav-options">
+            <a href="index.html" class="nav-pill active">Inicio</a>
+            <a href="Aires.html" class="nav-pill">Aires acondicionados</a>
+            <a href="Camaras.html" class="nav-pill">Cámaras</a>
+            <a href="Alarmas.html" class="nav-pill">Alarmas</a>
+            <a href="Sensores.html" class="nav-pill">Sensores</a>
+            <a href="AllProducts.html" class="nav-pill">Todos</a>
+        </div>
+        <div class="nav-cart" onclick="toggleCartModal()">
+            <i class="ti ti-shopping-cart"></i>
+            <span id="cartCount" class="cart-badge">0</span>
+        </div>
+    </nav>
+
+
+
+
+    <div class="hero">
+        <h1>Alarmas<span></span></h1>
+        <p>Haz que tu espacio se sienta más seguro. Encuentra el sistema de alarmas que mejor se adapte a ti.</p>
+    </div>
+
+    <div id="productsGrid" class="products-grid">
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(11)">
+                <img src="imgs/AL1.jpg" alt="Kit Basico Alarma PARADOX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(11)">Kit Basico Alarma PARADOX </div>
+                <div class="card-desc"> Panel, Bateria, 1 control, 3 sensores de movimiento, 1 modulo IP, 1 teclado LCD,
+                    1 sirena..</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$840</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(11)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(12)">
+                <img src="imgs/AL2.jpg" alt="Kit Basico AJAX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(12)">kit Basico AJAX</div>
+                <div class="card-desc">Panel, Bateria, 1 control, 3 sensores de movimiento, 1 modulo IP, 1 sirena..
+                </div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$930</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(12)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(13)">
+                <img src="imgs/AL3.jpg" alt="kit Basico HIKVISION">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(13)">kit Basico HIKVISION</div>
+                <div class="card-desc"> Panel, Bateria, 1 sensor de movimiento, 1 modulo IP, 1 sirena.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$710</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(13)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(14)">
+                <img src="imgs/AL4.jpg" alt="Kit Panel de Alarma y Cerco Electrico">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(14)">Kit Panel de Alarma y Cerco Electrico</div>
+                <div class="card-desc">1 panel, 1 control, 1 sirena, 1 bateria, 3 sensores, 5 lineas electricas de 200
+                    MTRS..</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$3970</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(14)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(15)">
+                <img src="imgs/AL5.jpg" alt="Alarma contra incendios">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(15)">Alarma contra incendios</div>
+                <div class="card-desc">3 luces STROB, 3 sirenas, 2 estaciones manuales, 4 sensores de humo, 2 sensores
+                    de temperatura, 1 panel..</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$7715</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(15)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="installation-banner">
+        <div class="banner-content">
+            <div class="banner-icon">
+                <i class="ti ti-tools"></i>
+            </div>
+            <div class="banner-text">
+                <h2>¿SOLO NECESITAS INSTALACIÓN?</h2>
+                <p>Brindamos instalación profesional <span class="highlight">en cualquier parte del país</span>, solo
+                    contáctanos y dinos qué es lo que necesitas.</p>
+            </div>
+        </div>
+        <button class="banner-btn" onclick="requestGeneralInstallation()">Solicitar instalación</button>
+    </div>
+
+    <div id="productModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>DETALLE DEL PRODUCTO</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+    <!-- OVERLAY PARA CERRAR EL CARRITO AL HACER CLIC AFUERA -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCartModal()"></div>
+
+    <!-- PANEL LATERAL DEL CARRITO -->
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="ti ti-shopping-cart"></i> TU CARRITO</h3>
+            <button class="btn-close-cart" onclick="toggleCartModal()">&times;</button>
+        </div>
+
+        <!-- Lista dinámicas de productos -->
+        <div id="cartItemsContainer" class="cart-body-items">
+            <!-- Se llena con JS -->
+        </div>
+
+        <!-- Pie del carrito con resumen y botón -->
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimativo:</span>
+                <span id="cartTotalAmount" class="highlight-orange">$0</span>
+            </div>
+            <button class="btn-quote-cart" onclick="sendWhatsAppCart()">
+                Cotizar todo por WhatsApp <i class="ti ti-brand-whatsapp"></i>
+            </button>
+        </div>
+    </aside>
+    <script src="Main_App.js"></script>
+</body>
+
+</html>

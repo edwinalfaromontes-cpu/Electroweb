@@ -1,0 +1,1227 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap');
+/*
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}*/
+
+:root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --orange: #FF6B00;
+    --orange-light: #FF8C35;
+    --gray: #1a1a1a;
+    --gray-light: #3a3a3a;
+    --text-muted: #888888;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Estilos básicos para la cuadrícula de productos*/
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    max-width: 2000px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background: var(--gray);
+    border: 1px solid var(--gray-light);
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--orange);
+}
+
+.card-img {
+    font-size: 2.5rem;
+    color: var(--orange);
+    margin-bottom: 10px;
+}
+
+.card-name {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.card-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.card-price {
+    color: var(--orange-light);
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.dropdown {
+    cursor: pointer;
+}
+
+/***************************************************************************/
+
+
+/* ==========================================================================
+   1. VARIABLES Y ESTILOS GENERALES
+   ========================================================================== */
+:root {
+    --bg-dark: #0a0a0a;
+    /* Fondo principal ultra oscuro */
+    --bg-card: #141414;
+    /* Fondo para contenedores y tarjetas */
+    --orange-main: #ff6600;
+    /* Color de acento naranja */
+    --text-light: #ffffff;
+    /* Texto blanco */
+    --text-muted: #8a8a8a;
+    /* Texto secundario/gris */
+    --font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-family);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   2. BARRA DE NAVEGACIÓN (NAVBAR)
+   ========================================================================== */
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    /* Tres columnas: izquierda, centro y derecha */
+    align-items: center;
+    padding: 15px 4%;
+    background-color: #0d0d0d;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+/* Agrupador del logo y las opciones a la izquierda */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    /* Espacio entre el logo de ElectroWeb y la barra de opciones */
+}
+
+/* Contenedor de la barra de opciones */
+.nav-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-x: auto;
+    /* Permite scroll horizontal si la pantalla es más pequeña */
+}
+
+/* Opciones individuales estilo píldora */
+.nav-pill {
+    color: #b3b3b3;
+    text-decoration: none;
+    font-size: 0.85rem;
+    padding: 8px 18px;
+    border-radius: 20px;
+    /* Borde redondeado estilo cápsula */
+    border: 1px solid #2a2a2a;
+    background-color: #141414;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+/* Efecto al pasar el cursor */
+.nav-pill:hover {
+    color: #ffffff;
+    border-color: #ff6600;
+    background-color: #1f1f1f;
+}
+
+/* Estado activo (categoría seleccionada, fondo naranja) */
+.nav-pill.active {
+    background-color: #ff6600;
+    color: #000000;
+    border-color: #ff6600;
+    font-weight: 700;
+}
+
+/* Ocultar la barra en pantallas de celulares para evitar saturar la cabecera */
+@media (max-width: 900px) {
+    .nav-options {
+        display: none;
+    }
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    background-color: var(--orange-main);
+    color: #000;
+    padding: 6px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.logo-text {
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.logo-text span {
+    color: var(--orange-main);
+}
+
+/* Botón de Menú (Estilo "Catálogo") */
+.menu-btn {
+    background: transparent;
+    color: var(--orange-main);
+    border: 1px solid var(--orange-main);
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+}
+
+.menu-btn:hover {
+    background-color: var(--orange-main);
+    color: #000000;
+}
+
+/* ==========================================================================
+   3. MENÚ DESPLEGABLE (DROPDOWN)
+   ========================================================================== */
+.dropdown {
+    position: absolute;
+    top: 75px;
+    right: 4%;
+    background-color: var(--bg-card);
+    border: 1px solid #222;
+    border-radius: 8px;
+    min-width: 200px;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.dropdown-header,
+.dropdown-item {
+    padding: 12px 20px;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s ease;
+}
+
+.dropdown-header:hover,
+.dropdown-item:hover {
+    background-color: #1f1f1f;
+    color: var(--orange-main);
+}
+
+.link {
+    color: white;
+}
+
+.link:hover {
+    background-color: #1f1f1f;
+    color: var(--orange-main);
+}
+
+/* ==========================================================================
+   4. SECCIÓN HERO (CONTENIDO CENTRAL)
+   ========================================================================== */
+.hero {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 80px 20px 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Simulación de la etiqueta pequeña "EMPRESA CERTIFICADA" */
+.hero::before {
+    content: "EMPRESA CERTIFICADA";
+    display: inline-block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--orange-main);
+    border: 1px solid rgba(255, 102, 0, 0.3);
+    background-color: rgba(255, 102, 0, 0.05);
+    padding: 4px 15px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+/* Título principal */
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+/* Convertir la palabra "confort" (o partes deseadas) a naranja */
+/* Nota: Para que funcione exacto como la imagen, puedes envolver "confort" en un <span> dentro de tu HTML */
+.hero h1 span {
+    color: var(--orange-main);
+}
+
+/* Subtítulo */
+.hero p {
+    color: whithe;
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   CONTENEDOR DE FILTROS (La barra que agrupa los botones)
+   ========================================================================== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    /* Permite que se acomoden en pantallas pequeñas */
+    gap: 10px;
+    /* Espacio uniforme entre botones */
+    padding: 20px 4%;
+    /* Alineación con los márgenes del sitio */
+    background-color: #111111;
+    /* Fondo ligeramente gris oscuro/negro de esa sección */
+    align-items: center;
+}
+
+/* ==========================================================================
+   ESTILO BASE DE LOS BOTONES
+   ========================================================================== */
+.filter-btn {
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Fondo oscuro muy sutil */
+    color: #8a8a8a;
+    /* Texto gris apagado por defecto */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Borde fino y discreto */
+    padding: 8px 18px;
+    /* Espaciado interno cómodo */
+    border-radius: 50px;
+    /* Bordes completamente redondeados (pills) */
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    /* Transición suave al pasar el cursor */
+}
+
+/* ==========================================================================
+   ESTADO HOVER (Cuando el usuario pasa el mouse)
+   ========================================================================== */
+.filter-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    /* Se aclara un poco el fondo */
+    color: #ffffff;
+    /* El texto brilla en blanco */
+    border-color: rgba(255, 255, 255, 0.25);
+    /* El borde se hace notar un poco más */
+}
+
+/* ==========================================================================
+   ESTADO ACTIVO / SELECCIONADO ("Todos" o el botón seleccionado)
+   ========================================================================== */
+.filter-btn.active {
+    background-color: #ff6600;
+    /* Fondo naranja característico */
+    color: #000000;
+    /* Texto negro para un contraste perfecto */
+    border-color: #ff6600;
+    /* Borde del mismo color naranja */
+    font-weight: 600;
+    /* Texto ligeramente más grueso */
+}
+
+
+
+
+/* ==========================================================================
+   CONFIGURACIÓN DE VARIABLES (Asegúrate de tenerlas o adaptarlas)
+   ========================================================================== */
+:root {
+    --bg-card: #1c1c1e;
+    /* Gris muy oscuro para las tarjetas */
+    --orange: #ff6600;
+    /* Acento principal */
+    --text-muted: #8e8e93;
+    /* Gris para subtítulos/descripción */
+    --text-light: #ffffff;
+    /* Blanco */
+}
+
+/* ==========================================================================
+   ESTILOS DE LAS TARJETAS DE PRODUCTOS
+   ========================================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.product-card {
+    overflow: hidden;
+    /* Contiene las imágenes y etiquetas dentro del borde */
+    position: relative;
+    /* Necesario para posicionar las etiquetas flotantes */
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    /* Alineación del texto a la izquierda como la referencia */
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Contenedor superior para la Imagen o Icono */
+.card-img-wrapper {
+    background-color: #2c2c2e;
+    /* Fondo gris plano idéntico a la referencia */
+    height: 180px;
+    /* Altura fija para el espacio de la imagen */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.card-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* La imagen llena el contenedor sin deformarse */
+}
+
+/* En caso de que uses un icono como respaldo si no hay imagen */
+.card-img-wrapper i {
+    font-size: 3rem;
+    color: var(--orange);
+}
+
+/* Etiquetas flotantes en la parte superior derecha (Ej: MÁS VENDIDO) */
+.card-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background-color: var(--orange);
+    color: #000000;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+/* Cuerpo de la tarjeta */
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    /* Empuja el contenedor inferior hacia abajo uniformemente */
+}
+
+/* Categoría en texto pequeño y naranja */
+.card-category {
+    color: var(--orange);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+
+/* Nombre del producto */
+.card-name {
+    color: var(--text-light);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+/* Descripción del producto */
+.card-desc {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+/* Contenedor inferior (Alinea el precio y el botón a los extremos) */
+.card-footer {
+    margin-top: auto;
+    /* Se asegura de ir siempre al fondo del contenedor */
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    /* Centra los elementos a la base horizontal */
+}
+
+/* Bloque del precio */
+.price-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-price {
+    color: var(--text-light);
+    font-weight: 700;
+    font-size: 1.5rem;
+    /* Precio grande y marcado */
+    line-height: 1;
+}
+
+.card-installation {
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    margin-top: 4px;
+}
+
+/* Botón "Ver más" en la esquina */
+.btn-more {
+    background-color: var(--orange);
+    color: #000000;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.btn-more:hover {
+    opacity: 0.9;
+}
+
+
+
+/*********************************************************************************/
+/* Banner de Instalación */
+.installation-banner {
+    background-color: #1a1a1a;
+    /* Fondo gris oscuro que combina con tus tarjetas */
+    border: 1px solid #ff6600;
+    /* Borde naranja característico */
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin: 40px auto;
+    max-width: 3000px;
+    /* Se ajusta al ancho estándar de la web */
+    width: 97%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Cuadro naranja del icono */
+.banner-icon {
+    background-color: #ff6600;
+    color: #ffffff;
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.banner-text h2 {
+    color: #ffffff;
+    margin: 0 0 5px 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.banner-text p {
+    color: #b3b3b3;
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Texto resaltado en naranja dentro del párrafo */
+.banner-text .highlight {
+    color: #ff6600;
+    font-weight: 600;
+}
+
+/* Botón de acción */
+.banner-btn {
+    background-color: #ff6600;
+    color: #000000;
+    /* Texto oscuro para contrastar con el fondo naranja */
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    white-space: nowrap;
+}
+
+.banner-btn:hover {
+    background-color: #e05500;
+}
+
+.banner-btn:active {
+    transform: scale(0.98);
+}
+
+/* Responsivo: Se adapta perfectamente si se ve desde un celular */
+@media (max-width: 768px) {
+    .installation-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .banner-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .banner-btn {
+        width: 100%;
+    }
+}
+
+/********************************************************************************/
+
+/* --- VENTANA MODAL DE DETALLES --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    /* Suaviza el fondo de la página de atrás */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-container {
+    background-color: #1a1a1a;
+    border: 1px solid #333333;
+    border-top: 3px solid #ff6600;
+    /* Línea decorativa superior naranja */
+    border-radius: 12px;
+    width: 90%;
+    max-width: 480px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    animation: fadeInModal 0.2s ease-out;
+}
+
+@keyframes fadeInModal {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    padding: 15px 20px 0 20px;
+    text-align: left;
+}
+
+.modal-header h3 {
+    color: #ffffff;
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    margin: 0;
+    opacity: 0.8;
+}
+
+.modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Icono/Imagen del producto en el modal */
+.modal-product-icon {
+    width: 70px;
+    height: 70px;
+    background-color: #2b2b2b;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    color: #ff6600;
+    margin-bottom: 15px;
+}
+
+.modal-product-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.modal-product-name {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin: 0 0 5px 0;
+    font-weight: 600;
+}
+
+.modal-product-cat {
+    color: #ff6600;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.modal-product-desc {
+    color: #b3b3b3;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin: 0 0 20px 0;
+    max-width: 90%;
+}
+
+/* Tabla de filas informativas */
+.modal-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    background-color: #222222;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.modal-info-table td {
+    padding: 12px 15px;
+    color: #cccccc;
+    font-size: 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #2d2d2d;
+}
+
+.modal-info-table tr:last-child td {
+    border-bottom: none;
+}
+
+.modal-info-table td:last-child {
+    text-align: right;
+    font-weight: 600;
+}
+
+.highlight-orange {
+    color: #ff6600 !important;
+}
+
+.modal-disclaimer {
+    color: #777777;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    margin: 0 0 20px 0;
+    text-align: left;
+    width: 100%;
+}
+
+/* Botones inferiores */
+.modal-actions {
+    display: flex;
+    width: 100%;
+    gap: 12px;
+}
+
+.btn-close-modal {
+    flex: 1;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #444444;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-close-modal:hover {
+    background-color: #383838;
+}
+
+.btn-quote-modal {
+    flex: 1;
+    background-color: #ff6600;
+    color: #000000;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.btn-quote-modal:hover {
+    background-color: #e05500;
+}
+
+
+/******************************************************************/
+
+/* --- SECCIÓN TARJETAS DE CATEGORÍA --- */
+.categories-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1600px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.category-card {
+    background-color: #1a1a1a;
+    border: 1px solid #2d2d2d;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    border-color: #ff6600;
+}
+
+.category-img-wrapper {
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    background-color: #222222;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.category-img-wrapper img {
+    max-width: 80%;
+    max-height: 80%;
+    object-fit: contain;
+}
+
+.category-card h3 {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.category-btn {
+    width: 100%;
+    background-color: #ff6600;
+    color: #000000;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.category-btn:hover {
+    background-color: #e05500;
+}
+
+.modal-top-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.modal-product-icon {
+    flex: 0 0 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-product-icon {
+    flex: 0 0 120px;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #222;
+    /* Opcional: fondo oscuro si la imagen es transparente o no llena el cuadrado */
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.modal-product-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Ajusta la imagen completa sin recortarla */
+}
+
+.modal-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.modal-product-icon {
+    flex: 0 0 160px;
+    /* Aumentado de 120px a 160px para dar más espacio horizontal */
+    width: 160px;
+    height: 160px;
+    /* Aumentado de 120px a 160px para más espacio vertical */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #222;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.modal-product-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Mantiene la imagen completa sin recortar */
+}
+
+/************************************************************/
+/* Botón del carrito en la barra superior */
+.nav-cart {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: end;
+    /* Alinea a la derecha gracias a grid */
+    font-size: 1.5rem;
+    color: var(--white);
+    background-color: #141414;
+    border: 1px solid #2a2a2a;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-cart:hover {
+    border-color: var(--orange-main);
+    color: var(--orange-main);
+}
+
+/* Badge con el contador de productos */
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: var(--orange-main);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Ajuste para acomodar 3 botones en el footer del modal */
+.modal-actions {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+    /* Reducimos ligeramente el gap para pantallas pequeñas */
+}
+
+/* Estilo del botón Agregar al Carrito dentro del modal */
+.btn-cart-modal {
+    flex: 1;
+    background-color: #2b2b2b;
+    color: var(--orange-main);
+    border: 1px solid var(--orange-main);
+    padding: 12px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+}
+
+.btn-cart-modal:hover {
+    background-color: var(--orange-main);
+    color: #000000;
+}
+
+
+
+/******************************************************************************/
+/* --- OVERLAY Y PANEL LATERAL DEL CARRITO --- */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1001;
+    display: none;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    /* Oculto fuera de la pantalla por defecto */
+    width: 100%;
+    max-width: 380px;
+    height: 100vh;
+    background-color: #141414;
+    border-left: 1px solid #2a2a2a;
+    z-index: 1002;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.7);
+}
+
+/* Mostrar panel */
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    padding: 20px;
+    background-color: #0d0d0d;
+    border-bottom: 1px solid #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-close-cart {
+    background: transparent;
+    border: none;
+    color: #888;
+    font-size: 1.8rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.btn-close-cart:hover {
+    color: var(--orange-main);
+}
+
+/* Lista de ítems */
+.cart-body-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cart-empty-msg {
+    text-align: center;
+    color: #777;
+    margin-top: 40px;
+    font-size: 0.95rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #1a1a1a;
+    border: 1px solid #2b2b2b;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.cart-item-img {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #222;
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-name {
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.cart-item-price {
+    color: var(--orange-main);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.btn-remove-item {
+    background: transparent;
+    border: none;
+    color: #ff4444;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    transition: transform 0.1s;
+}
+
+.btn-remove-item:hover {
+    transform: scale(1.2);
+}
+
+/* Footer del carrito */
+.cart-footer {
+    padding: 20px;
+    background-color: #0d0d0d;
+    border-top: 1px solid #222;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    color: #ccc;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.btn-quote-cart {
+    width: 100%;
+    background-color: var(--orange-main);
+    color: #000;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: background 0.2s;
+}
+
+.btn-quote-cart:hover {
+    background-color: #e05500;
+}

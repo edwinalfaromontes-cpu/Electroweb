@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todos - Electroweb</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <div class="logo-icon"><i class="ti ti-shield-lock"></i></div>
+            <span class="logo-text">Electro<span>Web</span></span>
+        </div>
+        <div class="nav-options">
+            <a href="index.html" class="nav-pill active">Inicio</a>
+            <a href="Aires.html" class="nav-pill">Aires acondicionados</a>
+            <a href="Camaras.html" class="nav-pill">Cámaras</a>
+            <a href="Alarmas.html" class="nav-pill">Alarmas</a>
+            <a href="Sensores.html" class="nav-pill">Sensores</a>
+            <a href="AllProducts.html" class="nav-pill">Todos </a>
+        </div>
+        <div class="nav-cart" onclick="toggleCartModal()">
+            <i class="ti ti-shopping-cart"></i>
+            <span id="cartCount" class="cart-badge">0</span>
+        </div>
+    </nav>
+
+
+
+
+    <div class="hero">
+        <h1>Seguridad y confort para tu hogar <span></span></h1>
+        <p>venta de productos eléctricos y la contratación de servicios de instalación, mantenimiento y reparación,
+            ofreciendo una experiencia rápida, segura y fácil de usar..</p>
+    </div>
+
+    <div id="productsGrid" class="products-grid">
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(1)">
+                <img src="imgs/Ai1.png" alt="Pisocielo">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Aires Acondicionados</div>
+                <div class="card-name" onclick="openProduct(1)">Pisocielo</div>
+                <div class="card-desc">Capacidad de 36000 BTU.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$1965</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(1)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(2)">
+                <img src="imgs/Ai2.png" alt="Mini Split">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Aires Acondicionados</div>
+                <div class="card-name" onclick="openProduct(2)">Mini Split</div>
+                <div class="card-desc">Capacidad de 18000 BTU.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$685</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(2)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(3)">
+                <img src="imgs/A3.jpg" alt="Cassette">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Aires Acondicionados</div>
+                <div class="card-name" onclick="openProduct(3)">Cassette</div>
+                <div class="card-desc">Capacidad de 36000 BTU.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$995</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(3)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(4)">
+                <img src="imgs/A4.jpg" alt="Portátil">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Aires Acondicionados</div>
+                <div class="card-name" onclick="openProduct(4)">Portátil</div>
+                <div class="card-desc">Capacidad de 12000 BTU.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$585</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(4)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(5)">
+                <img src="imgs/A5.jpg" alt="Aire Acondicionado">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Aires Acondicionados</div>
+                <div class="card-name" onclick="openProduct(5)">Industrial</div>
+                <div class="card-desc">Capacidad de 600.000 BTU.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$15565</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(5)">Ver más</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(6)">
+                <img src="imgs/C1.jpg" alt="Camara PTZ">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Camaras</div>
+                <div class="card-name" onclick="openProduct(6)">Camara PTZ</div>
+                <div class="card-desc">IP 8 megapixels.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$1325</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(6)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(7)">
+                <img src="imgs/C2.jpg" alt="Camara Bullet">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Camaras</div>
+                <div class="card-name" onclick="openProduct(7)">Camara Bullet</div>
+                <div class="card-desc">IP 2 megapixels.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$78</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(7)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(8)">
+                <img src="imgs/C3.jpg" alt="Camara Domo">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Camaras</div>
+                <div class="card-name" onclick="openProduct(8)">Camara Domo</div>
+                <div class="card-desc">IP 2 megapixels.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$78</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(8)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(9)">
+                <img src="imgs/C4.jpg" alt="Kit camaras analogas">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Camaras</div>
+                <div class="card-name" onclick="openProduct(9)">Kit camaras analogas</div>
+                <div class="card-desc">HD 2 megapixels.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$630</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(9)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(10)">
+                <img src="imgs/C5.jpg" alt="Kit camaras WIFI">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Camaras</div>
+                <div class="card-name" onclick="openProduct(10)">Kit camaras WIFI</div>
+                <div class="card-desc">IP 2 megapixels.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$665</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(10)">Ver más</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(11)">
+                <img src="imgs/AL1.jpg" alt="Kit Basico Alarma PARADOX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(11)">Kit Basico Alarma PARADOX </div>
+                <div class="card-desc"> Panel, Bateria, 1 control, 3 sensores de movimiento, 1 modulo IP, 1 teclado LCD,
+                    1 sirena..</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$840</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(11)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(12)">
+                <img src="imgs/AL2.jpg" alt="Kit Basico AJAX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(12)">kit Basico AJAX</div>
+                <div class="card-desc">Panel, Bateria, 1 control, 3 sensores de movimiento, 1 modulo IP, 1 sirena..
+                </div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$930</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(12)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(13)">
+                <img src="imgs/AL3.jpg" alt="kit Basico HIKVISION">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(13)">kit Basico HIKVISION</div>
+                <div class="card-desc"> Panel, Bateria, 1 sensor de movimiento, 1 modulo IP, 1 sirena.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$710</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(13)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(14)">
+                <img src="imgs/AL4.jpg" alt="Kit Panel de Alarma y Cerco Electrico">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(14)">Kit Panel de Alarma y Cerco Electrico</div>
+                <div class="card-desc">1 panel, 1 control, 1 sirena, 1 bateria, 3 sensores, 5 lineas electricas de 200
+                    MTRS..</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$3970</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(14)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(15)">
+                <img src="imgs/AL5.jpg" alt="Alarma contra incendios">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Alarmas</div>
+                <div class="card-name" onclick="openProduct(15)">Alarma contra incendios</div>
+                <div class="card-desc">3 luces STROB, 3 sirenas, 2 estaciones manuales, 4 sensores de humo, 2 sensores
+                    de temperatura, 1 panel..</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$7715</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(15)">Ver más</button>
+                </div>
+            </div>
+        </div>
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(16)">
+                <img src="imgs/S1.jpg" alt="Sensores de movimiento">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Sensores</div>
+                <div class="card-name" onclick="openProduct(16)">Sensores de movimiento</div>
+                <div class="card-desc">Con camara.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$385</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(16)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(17)">
+                <img src="imgs/S2.jpg" alt="Sensor PARADOX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Sensores</div>
+                <div class="card-name" onclick="openProduct(17)">Sensor PARADOX</div>
+                <div class="card-desc">De movimiento AntiMascota.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$45</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(17)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(18)">
+                <img src="imgs/S3.jpg" alt="Sensor PARADOX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Sensores</div>
+                <div class="card-name" onclick="openProduct(18)">Sensor PARADOX</div>
+                <div class="card-desc">Magnetico de Puerta.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$15</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(18)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(19)">
+                <img src="imgs/Sn4.png" alt="Sensor PARADOX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Sensores</div>
+                <div class="card-name" onclick="openProduct(19)">Sensor PARADOX</div>
+                <div class="card-desc">Magnetico para Cortina.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$35</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(19)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="product-card">
+            <div class="card-img-wrapper" onclick="openProduct(20)">
+                <img src="imgs/S5.jpg" alt="Sensor PARADOX">
+            </div>
+            <div class="card-body">
+                <div class="card-category">Sensores</div>
+                <div class="card-name" onclick="openProduct(20)">Sensor PARADOX</div>
+                <div class="card-desc">Lineales FotoElectricos 60 MTS.</div>
+                <div class="card-footer">
+                    <div class="price-container">
+                        <div class="card-price">$125</div>
+                        <div class="card-installation">sin instalación</div>
+                    </div>
+                    <button class="btn-more" onclick="openProduct(20)">Ver más</button>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="installation-banner">
+        <div class="banner-content">
+            <div class="banner-icon">
+                <i class="ti ti-tools"></i>
+            </div>
+            <div class="banner-text">
+                <h2>¿SOLO NECESITAS INSTALACIÓN?</h2>
+                <p>Brindamos instalación profesional <span class="highlight">en cualquier parte del país</span>, solo
+                    contáctanos y dinos qué es lo que necesitas.</p>
+            </div>
+        </div>
+        <button class="banner-btn" onclick="requestGeneralInstallation()">Solicitar instalación</button>
+    </div>
+
+    <div id="productModal" class="modal-overlay" style="display: none;">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>DETALLE DEL PRODUCTO</h3>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERLAY PARA CERRAR EL CARRITO AL HACER CLIC AFUERA -->
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCartModal()"></div>
+
+    <!-- PANEL LATERAL DEL CARRITO -->
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3><i class="ti ti-shopping-cart"></i> TU CARRITO</h3>
+            <button class="btn-close-cart" onclick="toggleCartModal()">&times;</button>
+        </div>
+
+        <!-- Lista dinámicas de productos -->
+        <div id="cartItemsContainer" class="cart-body-items">
+            <!-- Se llena con JS -->
+        </div>
+
+        <!-- Pie del carrito con resumen y botón -->
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total estimativo:</span>
+                <span id="cartTotalAmount" class="highlight-orange">$0</span>
+            </div>
+            <button class="btn-quote-cart" onclick="sendWhatsAppCart()">
+                Cotizar todo por WhatsApp <i class="ti ti-brand-whatsapp"></i>
+            </button>
+        </div>
+    </aside>
+    <script src="Main_App.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electroweb</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="Style.css">
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon"><i class="ti ti-shield-lock"></i></div>
+      <span class="logo-text">Electro<span>Web</span></span>
+    </div>
+    <div class="nav-options">
+      <a href="index.html" class="nav-pill active">Inicio</a>
+      <a href="Aires.html" class="nav-pill">Aires acondicionados</a>
+      <a href="Camaras.html" class="nav-pill">Cámaras</a>
+      <a href="Alarmas.html" class="nav-pill">Alarmas</a>
+      <a href="Sensores.html" class="nav-pill">Sensores</a>
+      <a href="AllProducts.html" class="nav-pill">Todos</a>
+    </div>
+
+    <div class="nav-cart" onclick="toggleCartModal()">
+      <i class="ti ti-shopping-cart"></i>
+      <span id="cartCount" class="cart-badge">0</span>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Seguridad y confort para tu hogar <span></span></h1>
+    <p>venta de productos eléctricos y la contratación de servicios de instalación, mantenimiento y
+      reparación,
+      ofreciendo una experiencia rápida, segura y fácil de usar..</p>
+  </div>
+
+  <div class="categories-section">
+    <div class="category-card">
+      <div class="category-img-wrapper">
+        <img src="imgs/Aires.png" alt="Aires Acondicionados">
+      </div>
+      <h3>Aires Acondicionados</h3>
+
+      <a href="Aires.html" style="text-decoration: none;" class="category-btn">Ver más</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-img-wrapper">
+        <img src="imgs/Camaras.png" alt="Cámaras">
+      </div>
+      <h3>Cámaras</h3>
+      <a href="Camaras.html" style="text-decoration: none;" class="category-btn">Ver más</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-img-wrapper">
+        <img src="imgs/Alarmas.png" alt="Alarmas">
+      </div>
+      <h3>Alarmas</h3>
+      <a href="Alarmas.html" style="text-decoration: none;" class="category-btn">Ver más</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-img-wrapper">
+        <img src="imgs/Sensores.png" alt="Sensores">
+      </div>
+      <h3>Sensores</h3>
+      <a href="Sensores.html" style="text-decoration: none;" class="category-btn">Ver más</a>
+    </div>
+
+    <div class="category-card">
+      <div class="category-img-wrapper">
+        <img src="imgs/TP.png" alt="Todos">
+      </div>
+      <h3>Todo los productos</h3>
+      <a href="AllProducts.html" style="text-decoration: none;" class="category-btn">Ver más</a>
+    </div>
+  </div>
+
+
+
+  <div id="productsGrid" class="products-grid"></div>
+
+  <div class="installation-banner">
+    <div class="banner-content">
+      <div class="banner-icon">
+        <i class="ti ti-tools"></i>
+      </div>
+      <div class="banner-text">
+        <h2>¿SOLO NECESITAS INSTALACIÓN?</h2>
+        <p>Brindamos instalación profesional <span class="highlight">en cualquier parte del país</span>, solo
+          contactanos y dinos que es lo que necesitas.</p>
+      </div>
+    </div>
+    <button class="banner-btn" onclick="requestGeneralInstallation()">Solicitar instalación</button>
+  </div>
+
+  <div id="productModal" class="modal-overlay" style="display: none;">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>DETALLE DEL PRODUCTO</h3>
+      </div>
+      <div class="modal-body" id="modalBody">
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY PARA CERRAR EL CARRITO AL HACER CLIC AFUERA -->
+  <div id="cartOverlay" class="cart-overlay" onclick="toggleCartModal()"></div>
+
+  <!-- PANEL LATERAL DEL CARRITO -->
+  <aside id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="ti ti-shopping-cart"></i> TU CARRITO</h3>
+      <button class="btn-close-cart" onclick="toggleCartModal()">&times;</button>
+    </div>
+
+    <!-- Lista dinámicas de productos -->
+    <div id="cartItemsContainer" class="cart-body-items">
+      <!-- Se llena con JS -->
+    </div>
+
+    <!-- Pie del carrito con resumen y botón -->
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total estimativo:</span>
+        <span id="cartTotalAmount" class="highlight-orange">$0</span>
+      </div>
+      <button class="btn-quote-cart" onclick="sendWhatsAppCart()">
+        Cotizar todo por WhatsApp <i class="ti ti-brand-whatsapp"></i>
+      </button>
+    </div>
+  </aside>
+
+  <script src="Main_App.js"></script>
+</body>
+
+</html>
